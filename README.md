@@ -15,3 +15,8 @@ The HCH Privacy Policy is at https://heavycivilhelper.com/privacy. The HCH
 Terms of Service are at https://heavycivilhelper.com/terms. The Claude
 plugin's `LICENSE` file defines its proprietary package terms and refers to the
 Terms of Service. Each provider handles its own directory review and approval.
+
+Runtime MCP tool schemas are served by the live HCH API, not embedded in these
+packages. After an HCH server update, refresh the existing Claude connection
+to reload its tool catalog. This repository intentionally contains no API
+server implementation.

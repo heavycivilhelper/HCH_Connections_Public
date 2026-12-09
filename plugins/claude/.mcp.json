@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "heavycivilhelper": {
+      "type": "http",
+      "url": "https://heavycivilhelper.com/api/assistant/mcp"
+    }
+  }
+}

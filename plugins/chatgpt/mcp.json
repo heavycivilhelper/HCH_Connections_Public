@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "heavycivilhelper": {
+      "type": "streamable-http",
+      "url": "https://heavycivilhelper.com/api/assistant/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://heavycivilhelper.com/api/assistant-oauth/auth",
+            "tokenUrl": "https://heavycivilhelper.com/api/assistant-oauth/token",
+            "registrationUrl": "https://heavycivilhelper.com/api/assistant-oauth/reg"
+          }
+        }
+      }
+    }
+  }
+}

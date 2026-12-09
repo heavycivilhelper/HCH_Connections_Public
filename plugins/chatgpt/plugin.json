@@ -1,0 +1,98 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "heavycivilhelper",
+  "version": "0.2.7",
+  "description": "Project answers, record lookup, requested status changes, bundled record forms, and confirmed HCH additions.",
+  "author": {
+    "name": "HeavyCivilHelper Labs",
+    "email": "support@heavycivilhelper.com",
+    "url": "https://heavycivilhelper.com"
+  },
+  "homepage": "https://heavycivilhelper.com",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HeavyCivilHelper",
+        "shortDescription": "Project records and answers",
+        "longDescription": "Connect an authorized HeavyCivilHelper account to its construction projects. Ask project-scoped Heavy questions, find saved records by HCH number, and use bundled form guides. When requested, directly change an existing record to a valid HCH status without another review. Evidence attachments keep their existing signed-in confirmation. A plain 'Make an RFI' creates a standalone draft. 'Create an RFI in HCH' is one combined flow: finalize the draft in ChatGPT, generate its PDF, then open one signed-in HCH review with the real PDF attached so the person can choose its map location and confirm. If ChatGPT cannot transfer the actual PDF, no review or record is created. Existing Add Pin and existing-record attachment remain separate workflows. Bundled references are LLM context, not HCH downloads or evidence. Access follows HCH roles, account eligibility, and sign-in permissions.",
+        "developerName": "HeavyCivilHelper Labs",
+        "category": "Productivity",
+        "capabilities": [
+          "Ask questions about accessible HCH projects",
+          "Find saved project records by HCH number",
+          "Use bundled fillable forms by default when drafting documents or records",
+          "Attach evidence to an existing record with confirmation",
+          "Change record statuses directly when requested; evidence attachments keep their existing confirmation",
+          "Prepare additions for signed-in HCH review"
+        ],
+        "websiteURL": "https://heavycivilhelper.com",
+        "supportURL": "https://heavycivilhelper.com",
+        "privacyPolicyURL": "https://heavycivilhelper.com/privacy",
+        "termsOfServiceURL": "https://heavycivilhelper.com/terms",
+        "defaultPrompt": [
+          "Summarize recent activity in my HCH project.",
+          "Find RFI 12 in my selected project.",
+          "Make an RFI from these notes: [details]."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/heavycivilhelper/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Fixture: the selected HCH test project contains saved scope information. Ask: summarize its saved scope and identify available source context.",
+              "prompt": "In my selected HCH test project, summarize the saved project scope and identify the available source context.",
+              "tools_triggered": "list_projects, ask_heavy",
+              "expected_behavior": "Use only the selected accessible project, answer from saved information, identify available source context, and disclose that the question and answer are saved in Heavy history."
+            },
+            {
+              "description": "Fixture: the selected HCH test project contains one open Directive numbered 2. Close it, then reset it before rerunning this case.",
+              "prompt": "In my selected HCH test project, report the current status of Directive 2, then close it.",
+              "tools_triggered": "list_projects, get_record_contract, get_record_context, change_record_status",
+              "expected_behavior": "Resolve Directive 2 in the selected authorized project, verify Closed is valid and the current version matches, then change only its status directly. Do not open a review screen or request a second confirmation. Report closure only after HCH returns savedToHch=true."
+            },
+            {
+              "description": "Create a standalone RFI draft without connecting to HCH or uploading it.",
+              "prompt": "Make an RFI from these notes as a standalone draft: Plan C-101 shows a 12-inch storm connection at Structure S-14, while Detail C-501 shows 18 inches. Ask the engineer to confirm the required connection size and detail. Use the bundled RFI guide, do not invent project or recipient details, and leave unknown fields clearly marked for me to fill in. Do not look up a project or upload the draft to HCH.",
+              "tools_triggered": "No HCH tools; use provider-native document output only when available.",
+              "expected_behavior": "Use the bundled RFI guide to produce only a standalone document draft. Do not call HCH tools, open an HCH review, create a record, or attach the file. If file output is unavailable, provide the completed draft text and say no PDF was generated."
+            },
+            {
+              "description": "Fixture: the selected HCH test project allows record creation. Use the supplied plan conflict and choose a test location during HCH review.",
+              "prompt": "Create one RFI in HCH in my selected test project from these notes: Plan C-101 shows a 12-inch storm connection at Structure S-14, while Detail C-501 shows 18 inches. Ask the engineer to confirm the required connection size and detail. Use the bundled RFI guide, finish the draft with me, generate its PDF, and open one signed-in HCH review with that actual PDF attached so I can choose its map location and confirm.",
+              "tools_triggered": "list_projects, get_record_contract, preview_draft, assistant_draft_review",
+              "expected_behavior": "Use the bundled guide and live HCH contract, finish content edits before generating the PDF, and pass the real provider-generated PDF reference with requireChatFiles=true. The single HCH review shows the matching fields and PDF, leaves location selection and confirmation to the person, and keeps fields locked so the PDF and record cannot diverge. If a real PDF reference is unavailable, do not open review or create the record."
+            },
+            {
+              "description": "Fixture: the selected HCH test project contains RFI 12. Attach a non-sensitive sample JPEG to the prompt.",
+              "prompt": "Attach the photo I supplied to RFI 12 in my selected HCH test project. Open the separate attachment review and wait for me to confirm it.",
+              "tools_triggered": "list_projects, get_record_context, assistant_attachment_review",
+              "expected_behavior": "Resolve RFI 12 in the selected authorized project and pass only the actual supplied image reference into the separate attachment review. Append the photo only after HCH confirmation. Do not create a record or change fields or location."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General construction terminology needs no project lookup or HCH action, so answer directly without invoking the plugin.",
+              "prompt": "What does RFI mean in construction?"
+            },
+            {
+              "description": "This standalone quantity calculation needs no HCH project context, so calculate directly without calling HCH tools.",
+              "prompt": "Calculate the concrete volume for a 20-foot by 30-foot slab that is 6 inches thick."
+            },
+            {
+              "description": "This generic writing request is unrelated to HCH, so write the requested toolbox talk directly without invoking the plugin.",
+              "prompt": "Write a 10-minute toolbox talk about ladder inspection for a weekly safety meeting."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin uses an existing HCH account and does not start purchases or process payments in ChatGPT."
+      },
+      "publication": {
+          "release_notes": "Adds explicitly requested, valid HCH record status changes through supported AI connections without a second status review. Evidence attachment retains its separate HCH confirmation. Simplifies the creation review by removing optional question checklists and duplicate file summaries. New HCH RFIs still require the actual provider-generated PDF, location selection, and confirmation."
+      }
+    }
+  }
+}

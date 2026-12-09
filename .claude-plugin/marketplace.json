@@ -1,0 +1,12 @@
+{
+  "name": "heavycivilhelper-connections",
+  "description": "HeavyCivilHelper connection plugins.",
+  "owner": { "name": "HeavyCivilHelper" },
+  "plugins": [
+    {
+      "name": "heavycivilhelper",
+      "source": "./plugins/claude",
+      "description": "One HeavyCivilHelper plugin for project workflows."
+    }
+  ]
+}

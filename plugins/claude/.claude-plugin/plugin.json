@@ -1,9 +1,9 @@
 {
   "name": "heavycivilhelper",
   "displayName": "HeavyCivilHelper Connect",
-  "version": "0.2.9",
+  "version": "0.3.0",
   "license": "LicenseRef-HeavyCivilHelper-Terms",
-  "description": "Connect Claude to HeavyCivilHelper: find project records, ask Heavy about authorized projects, prepare records and map pins for signed-in review, attach evidence, and change record status when authorized.",
+  "description": "Connect Claude to HeavyCivilHelper: find project records, ask Heavy about authorized projects, prepare records and map pins for signed-in review, select optional evidence from your device in HCH, and change record status when authorized.",
   "author": { "name": "HeavyCivilHelper", "url": "https://heavycivilhelper.com" },
   "homepage": "https://heavycivilhelper.com",
   "repository": "https://github.com/heavycivilhelper/HCH_Connections_Public",

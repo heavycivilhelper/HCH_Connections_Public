@@ -1,5 +1,7 @@
 # HeavyCivilHelper for Claude
 
+Version 0.3.0 loads references/start.md first, then the matching task guides. Install the entire skill directory with its references.
+
 This marketplace plugin bundles HeavyCivilHelper's Claude workflow skill and
 record-form guides. Its `.mcp.json` points to the live production MCP endpoint
 at `https://heavycivilhelper.com/api/assistant/mcp`. Claude prompts each person
@@ -42,18 +44,10 @@ For a new RFI or other record with a photo from your device, say:
 
 > Create an RFI in HCH in [project] from these notes: [details]. Open the existing review without a chat attachment so I can select a JPG from my device, choose the location, and confirm.
 
-The existing signed-in HCH review handles all three paths: item only; item plus
-a device-selected JPG/PNG/WebP; or an RFI with the final provider-generated PDF.
-Only the provider-PDF-backed RFI route requires the actual provider PDF. In the
-MCP call, Claude marks that route with `requireProviderPdf: true`. The HCH
-device picker cannot replace the provider PDF for that selected route.
-
-Anthropic currently documents that remote custom connectors cannot use its file
-transfer feature. Therefore, a Claude chat PDF or image is not automatically
-available to HCH. When a file was requested but not transferred, Claude should
-ask before preparing a review for the person to select the file from their
-device. Do not invent `download_url` or `file_id` values. Keep the actual
-provider-file route blocked unless a supported real file reference arrives.
+The signed-in review supports an RFI without files or with evidence selected
+from your device. Claude cannot transfer files from chat through this connection.
+If you request a chat file, the assistant explains how to select it in HCH and
+asks before switching to that workflow.
 
 ## Separate workflows and limits
 
@@ -63,11 +57,6 @@ provider-file route blocked unless a supported real file reference arrives.
 - **Create an HCH record:** Uses the live record contract and existing HCH
   review. The new record can be item-only or use a device-selected file. PDFs
   are valid evidence for every supported record type, not just RFIs.
-- **Create an HCH RFI with its provider PDF:** Requires the final provider PDF
-  as a real file reference and `requireProviderPdf: true`. The current Claude
-  remote custom connector cannot transfer that file, so this route is
-  unavailable until the connector supports the transfer. Do not silently
-  replace it with a device-selected PDF.
 - **Draft another standalone record document:** Uses the matching Directive,
   Submittal, CCO, or Attachment guide without accessing HCH.
 - **Add evidence to an existing record or pin:** Uses the existing attachment
@@ -97,9 +86,7 @@ supported HCH record or custom pin; HCH has no issue record type. Direct
 transfer of chat-hosted files is not available with Claude remote custom
 connectors according to Anthropic's current guidance. Item-only creation and
 device-selected image/PDF paths remain available through the signed-in HCH
-review. A provider-PDF-backed RFI remains unavailable unless Claude supplies a
-real file reference; do not silently fall back to a device-selected PDF for
-that route. Route saving remains outside this workflow.
+review. Route saving remains outside this workflow.
 
 The bundled blank forms are LLM context, not evidence files. Existing Add Pin
 and existing-record attachment workflows remain distinct.

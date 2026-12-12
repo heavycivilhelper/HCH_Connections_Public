@@ -1,7 +1,7 @@
 # Attachment field guide
 
 Derived from `attachment-light.pdf`. Use this as the LLM's field checklist when
-a person asks to create an Attachment record. They do not need to ask for a
+a person asks to draft an Attachment document. They do not need to ask for a
 template.
 
 ## Form fields
@@ -15,13 +15,12 @@ The PDF lists these Attachment status labels: Draft, Captured, Processing,
 Uploaded, Reviewed, Failed, Archived. They are static template labels, not a
 substitute for the current HCH record contract.
 
-## How to prepare an HCH Attachment record
+## Evidence description
 
 Use the field labels to gather only facts supplied by the person or their files.
 Ask focused follow-up questions for missing required HCH information. Keep
 unknown optional values blank. Dates use `YYYY-MM-DD`; boolean values use Yes/No.
-Before preparing an HCH draft, call `get_record_contract` and use the current
-HCH Attachment fields and accepted statuses as the authority.
+For an explicit HCH request use get_record_contract to resolve supported types. Never infer an attachment record type from the form.
 
 The blank form is context, not evidence. It describes a supporting file; it
 does not contain or upload that file. Keep actual photos and PDFs separate,

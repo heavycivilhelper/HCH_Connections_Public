@@ -32,22 +32,4 @@ fields use Yes/No.
 For a standalone RFI, create only the provider-native document and do not access
 or save anything in HCH.
 
-For an explicit request to create a new HCH RFI, call `get_record_contract` and
-use its current fields and accepted statuses as the authority. Finish the draft
-and content edits with the person in chat, then generate the final provider PDF
-from those reviewed values. Pass the real PDF file reference to
-`assistant_draft_review` with `requireChatFiles: true`; do not use this blank
-reference PDF as the completed document or evidence. The existing HCH review
-shows the final fields and file, lets the person choose the map location, and
-requires explicit confirmation before saving. The HCH review does not update
-the provider PDF, so if content must change there, cancel and regenerate the
-document in chat first.
-
-If the provider cannot expose an actual PDF file reference, stop before opening
-the HCH review. Do not create an item-only RFI, generate a replacement PDF in
-HCH, or switch to a device-picker upload. Explain that this provider cannot
-complete the combined flow.
-
-The blank RFI PDF is context, not evidence. Never attach it as the project photo
-or supporting evidence. Actual photos and PDFs must be supplied separately and
-confirmed in HCH's record review.
+Only for explicit HCH creation, use get_record_contract for current fields and statuses. A PDF is optional. Read ../files.md only for requested evidence. Confirm location, fields and any evidence in HCH. The blank PDF is context, not evidence.

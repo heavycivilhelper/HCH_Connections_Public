@@ -1,6 +1,6 @@
 # HeavyCivilHelper for Claude
 
-Version 0.3.0 loads references/start.md first, then the matching task guides. Install the entire skill directory with its references.
+The 0.3.0 private candidate loads references/start.md first, then the matching task guides. Install the entire skill directory with its references. The picker styling requires a separate HCH widget rollout.
 
 This marketplace plugin bundles HeavyCivilHelper's Claude workflow skill and
 record-form guides. Its `.mcp.json` points to the live production MCP endpoint
